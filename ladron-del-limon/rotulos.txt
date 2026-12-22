@@ -1,0 +1,75 @@
+# cuadro<TAB>texto (30 fps). Se puede corregir a mano.
+0	Este hombre atracó
+23	dos bancos con
+44	la cara empapada
+68	en zumo de
+81	limón.
+98	Y sonrió a
+118	las cámaras.
+144	Es mil novecientos
+161	noventa y cinco,
+172	y entra a
+208	plena luz del
+225	día,
+237	sin máscara y
+261	sin prisa.
+285	El cajero no
+299	sabe si darle
+314	el dinero o
+336	una servilleta.
+364	Luego,
+371	otro banco.
+401	El mismo limón,
+429	la misma sonrisa.
+462	¿Pero quién atraca
+483	un banco a
+498	cara descubierta?
+528	La policía tiene
+548	su cara de
+560	frente y en
+577	primer plano.
+602	Una noche la
+617	sacan en la
+630	tele,
+636	y poco después
+659	de las doce
+673	ya está esposado.
+707	Entonces le enseñan
+735	el vídeo,
+744	y el ladrón
+767	no se lo
+779	cree.
+794	«¡Pero si llevaba
+810	el zumo!»
+830	Espera,
+848	¿qué?
+861	Verás,
+879	el zumo de
+891	limón sirve como
+912	tinta invisible.
+942	Así que él
+956	pensó que ninguna
+977	cámara vería una
+1002	cara con limón.
+1029	Y hasta hizo
+1043	una prueba.
+1067	Se sacó una
+1080	foto con limón,
+1111	y no salía.
+1144	Seguramente,
+1163	apuntó al techo.
+1199	Dos psicólogos
+1215	leyeron su historia
+1237	y midieron algo
+1255	incómodo:
+1277	los que peor
+1292	lo hacen suelen
+1314	creerse mejores
+1335	que la mayoría.
+1363	Él solo quería
+1379	ser invisible.
+1409	Y más de
+1422	treinta años
+1439	después,
+1457	lo seguimos
+1472	mirando.

@@ -1,0 +1,15 @@
+tmp/
+*.mp4
+*.mp3
+*.wav
+texturas.dat
+pelicula
+pelicula.nuevo
+__pycache__/
+muestra*.jpg
+motor/
+fuentes/
+graficos_base.py
+sonido_base.py
+pelicula.cpp
+foto?.png
