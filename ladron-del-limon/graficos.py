@@ -73,5 +73,46 @@ def corcho():
   for k in range(int(h/48)-2):d.line((x+30,y+70+k*46,x+w-r.randint(30,110),y+70+k*46),fill='#9a92a0',width=10)
   d.ellipse((x+w/2-14,y+4,x+w/2+14,y+32),fill='#d8322f')
  d.rectangle((440,70,960,490),fill='#fff8ea');im.paste(foto(1).resize((480,360)),(460,90));T(d,(700,470),'?',F('F',10),'#fff8ea');return im
+def cuadros():
+ """Ocho láminas en una sola textura: paisaje, gato, bodegón, barco, diploma, perro policía, montaña y medalla."""
+ W,H=400,400;im=Image.new('RGB',(W*4,H*2))
+ def lam(k,c):
+  c2=Image.new('RGB',(W,H),c);return c2,ImageDraw.Draw(c2)
+ L=[]
+ a,d=lam(0,'#a9d8ee');d.ellipse((250,40,340,130),fill='#ffe27a');d.ellipse((-120,190,280,560),fill='#7fbf6a');d.ellipse((140,220,560,600),fill='#5fa85c');d.rectangle((90,170,170,250),fill='#f6e3c8',outline='#2c2430',width=6);d.polygon([(75,175),(130,115),(185,175)],fill='#d8433b',outline='#2c2430');L.append(a)
+ a,d=lam(1,'#f0b8a0');d.ellipse((90,120,310,340),fill='#e08a3a',outline='#2c2430',width=9);d.polygon([(105,170),(110,65),(185,130)],fill='#e08a3a',outline='#2c2430');d.polygon([(295,170),(290,65),(215,130)],fill='#e08a3a',outline='#2c2430')
+ for x in (155,245):d.ellipse((x-17,195,x+17,235),fill='#2c2430')
+ d.polygon([(188,250),(212,250),(200,268)],fill='#f0788a');d.arc((165,255,200,295),0,180,fill='#2c2430',width=6);d.arc((200,255,235,295),0,180,fill='#2c2430',width=6);L.append(a)
+ a,d=lam(2,'#8fc7bd');d.rectangle((0,270,400,400),fill='#b8703c')
+ for x,y in ((120,210),(225,220),(172,150)):d.ellipse((x-62,y-46,x+72,y+56),fill='#ffd92e',outline='#2c2430',width=8);d.ellipse((x+60,y-8,x+86,y+18),fill='#ffd92e',outline='#2c2430',width=6)
+ d.polygon([(60,262),(330,262),(290,330),(100,330)],fill='#f6f0e2',outline='#2c2430');L.append(a)
+ a,d=lam(3,'#f6d9a8');d.rectangle((0,250,400,400),fill='#3f86b8');d.polygon([(90,240),(320,240),(280,305),(130,305)],fill='#a8522f',outline='#2c2430');d.line((200,60,200,240),fill='#2c2430',width=10);d.polygon([(210,65),(310,225),(210,225)],fill='#ffffff',outline='#2c2430');d.polygon([(190,95),(110,225),(190,225)],fill='#f0625a',outline='#2c2430');L.append(a)
+ a,d=lam(4,'#fdf6e2');d.rectangle((22,22,377,377),outline='#c9962f',width=9);T(d,(200,95),'DIPLOMA',F('S',58),'#2c2430')
+ for k in range(4):d.line((80+15*(k%2),160+k*36,320-15*(k%2),160+k*36),fill='#9a92a0',width=8)
+ d.ellipse((165,290,235,360),fill='#d8433b',outline='#2c2430',width=5);L.append(a)
+ a,d=lam(5,'#9db8dc');d.ellipse((95,130,305,350),fill='#a8703c',outline='#2c2430',width=9);d.ellipse((55,140,130,290),fill='#6a4024',outline='#2c2430',width=8);d.ellipse((270,140,345,290),fill='#6a4024',outline='#2c2430',width=8);d.ellipse((145,230,255,335),fill='#e8c79a');d.ellipse((178,235,222,268),fill='#2c2430')
+ for x in (160,240):d.ellipse((x-15,190,x+15,222),fill='#2c2430')
+ d.ellipse((90,60,310,160),fill='#27436f',outline='#2c2430',width=8);d.ellipse((182,85,218,121),fill='#ffd24a');L.append(a)
+ a,d=lam(6,'#f3c79a');d.polygon([(20,330),(150,110),(280,330)],fill='#7a6aa8');d.polygon([(110,178),(150,110),(190,178),(150,200)],fill='#ffffff');d.polygon([(170,330),(290,170),(400,330)],fill='#5a4c8c');d.rectangle((0,325,400,400),fill='#4f8f6a');d.ellipse((290,50,350,110),fill='#f0625a');L.append(a)
+ a,d=lam(7,'#27436f');d.polygon([(130,40),(200,190),(160,210),(80,60)],fill='#d8433b');d.polygon([(270,40),(200,190),(240,210),(320,60)],fill='#fdf6ea');d.ellipse((120,170,280,330),fill='#ffc832',outline='#2c2430',width=9);T(d,(200,250),'1',F('F',120),'#8a5a10');L.append(a)
+ for k,a in enumerate(L):im.paste(a,(W*(k%4),H*(k//4)))
+ return im
+def papel():
+ im=Image.new('RGB',(1350,900),'#fdf9ee');d=ImageDraw.Draw(im)
+ for k in range(1,9):d.line((0,k*100,1350,k*100),fill='#cfe0ec',width=6)
+ d.line((130,0,130,900),fill='#f0a8a8',width=7)
+ for y in (180,450,720):d.ellipse((42,y-24,90,y+24),fill='#b98a5a')
+ d.rectangle((0,0,1349,899),outline='#ddd2b8',width=8);return im
+def mapa():
+ im=Image.new('RGB',(1000,600),'#cfe6d0');d=ImageDraw.Draw(im);d.polygon([(0,380),(300,330),(620,430),(1000,350),(1000,440),(620,520),(300,420),(0,470)],fill='#8fc4e6')
+ for p in ([(0,120),(1000,170)],[(180,0),(240,600)],[(520,0),(470,600)],[(800,0),(860,600)],[(0,560),(1000,250)]):d.line(p,fill='#ffffff',width=20)
+ for k in range(24):
+  r=random.Random(k);x,y=r.randint(20,930),r.randint(20,540);d.rectangle((x,y,x+44,y+34),fill=r.choice(['#e8c79a','#d8a88a','#b8c8a0']))
+ for x,y,t in ((350,210,'NORTE'),(690,280,'SUR')):d.ellipse((x-34,y-34,x+34,y+34),fill='#d8322f',outline='#2c2430',width=7);T(d,(x,y-68),t,F('F',56),'#2c2430')
+ d.line((350,210,690,280),fill='#d8322f',width=9);return im
+def busca():
+ im=Image.new('RGB',(600,820),'#f3e2ba');d=ImageDraw.Draw(im);T(d,(300,85),'SE BUSCA',F('F',118),'#2c2430');im.paste(foto(1).resize((480,360)),(60,170));d=ImageDraw.Draw(im);d.rectangle((60,170,540,530),outline='#2c2430',width=9);T(d,(300,620),'¿?',F('F',130),'#c8322f');T(d,(300,745),'muy pringoso',F('F',72),'#2c2430');return im
+def aviso(t,c,w,h,s,tinta='#ffffff',t2=None):
+ im=Image.new('RGB',(w,h),c);d=ImageDraw.Draw(im);d.rectangle((12,12,w-13,h-13),outline=tinta,width=9);T(d,(w/2,h/2 if not t2 else h*.36),t,F('F',s),tinta);t2 and T(d,(w/2,h*.74),t2,F('F',int(s*.62)),tinta);return im
 guarda(base()+[rotulo('BANCO DEL NORTE','#2f6b5a','#1d4a40'),rotulo('BANCO DEL SUR','#34508a','#22376a'),cartel(),camara('CAM 1   06-01-1995'),camara('CAM 2   06-01-1995'),foto(1),noticias(),techo(),barras(0),diario(),examen(),
- plaza('POLICÍA','#27436f'),rec(1),plaza('CAJA','#8a5a2c',520,170,110),barras(1),corcho(),rec(2),gris(),ficha(),pizarrin()])
+ plaza('POLICÍA','#27436f'),rec(1),plaza('CAJA','#8a5a2c',520,170,110),barras(1),corcho(),rec(2),gris(),ficha(),pizarrin(),cuadros(),papel(),mapa(),busca(),aviso('GRACIAS POR SU VISITA','#2f6b5a',1300,300,92,'#ffe9b0'),aviso('ABIERTO','#f6efe0',540,800,122,'#2f6b5a','pase, pase'),aviso('GRAN FINAL','#24304a',1360,400,190,'#ffe066','de saber menos'),aviso('SONRÍA, POR FAVOR','#fdf6ea',1420,400,122,'#c8322f')])

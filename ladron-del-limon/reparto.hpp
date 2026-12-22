@@ -1,6 +1,6 @@
 // Reparto, objetos y lugares de «El ladrón del limón».
 #pragma once
-enum{T_NORTE=21,T_SUR,T_CARTEL,T_CAM1,T_CAM2,T_FOTO,T_TELE,T_TECHO,T_PIZ,T_DIARIO,T_EXAMEN,T_POLI,T_REC,T_CAJA,T_PIZ2,T_CORCHO,T_REC2,T_GRIS,T_FICHA,T_PLACA};
+enum{T_NORTE=21,T_SUR,T_CARTEL,T_CAM1,T_CAM2,T_FOTO,T_TELE,T_TECHO,T_PIZ,T_DIARIO,T_EXAMEN,T_POLI,T_REC,T_CAJA,T_PIZ2,T_CORCHO,T_REC2,T_GRIS,T_FICHA,T_PLACA,T_CUADROS,T_PAPEL,T_MAPA,T_BUSCA,T_GRACIAS,T_ABIERTO,T_FINAL,T_SONRIA};
 void pantallas(){sinSombra.insert({T_PIZ,T_PIZ2,T_CAM1,T_CAM2,T_FOTO,T_TELE,T_REC,T_REC2});}
 const int LIMA=0xffd92e,JUGO=0xffe566;
 F frac(F x){return x-floorf(x);}
@@ -74,6 +74,7 @@ void hudCamara(F f,int tile){
  for(int s:{-1,1})for(int t:{-1,1}){V c=P(180+s*152,320+t*278);rod(c,c-cam.r*(s*30*k),1.5f*k,bl,-1,5);rod(c,c+cam.u*(t*30*k),1.5f*k,bl,-1,5);}
  E.tinte={.80f,.98f,.90f};E.vineta=.55f;
 }
+#include "detalles.hpp"
 // ---------------------------------------------------------------- Lugares
 // Banco: mostrador en z=0, público hacia +Z, cajero detrás. k=0 norte, k=1 sur. La entrada está en z=6,2.
 void banco(F f,int k,bool rejas=true){
@@ -94,7 +95,7 @@ void banco(F f,int k,bool rejas=true){
  // Postes con cordón.
  for(F x:{2.7f,4.3f}){V o{x,0,2.3f};rod(o,o+Y*.06f,.26f,oro,.22f,20);rod(o,o+Y*1.35f,.045f,oro,-1,10);orb(o+Y*1.40f,.09f,oro,12);}{V p;for(int j=0;j<=12;j++){F t=j/12.f;V q{mix(2.7f,4.3f,t),1.28f-.30f*4*t*(1-t),2.3f};if(j)rod(p,q,.045f,M(0xb52c44,MAT,.4f),-1,8);p=q;}}
  // Entrada acristalada al fondo contrario.
- if(cam.d.z<-.2f)return;
+ if(cam.d.z<-.2f){adornaBanco(f,k,rejas);return;}adornaEntrada(f,k);
  cube({-3.6f,3.7f,6.3f},{4.2f,7.5f,.2f},mu);cube({3.6f,3.7f,6.3f},{4.2f,7.5f,.2f},mu);cube({0,6.1f,6.3f},{3.0f,2.7f,.2f},mu);for(int s:{-1,1}){cube({s*3.6f,.8f,6.17f},{4.2f,1.6f,.06f},zz);cube({s*.75f,2.35f,6.28f},{1.40f,4.6f,.05f},M(0xdff2ff,GLOW,0,99));cube({s*1.55f,2.4f,6.2f},{.16f,4.8f,.22f},md);cube({s*.75f,1.9f,6.22f},{1.40f,.08f,.06f},oro);cube({s*3.6f,4.0f,6.18f},{2.2f,2.2f,.05f},M(0xdff2ff,GLOW,0,99));for(F q:{-.55f,.55f})cube({s*3.6f+q,4.0f,6.14f},{.07f,2.2f,.05f},md);cube({s*3.6f,4.0f,6.13f},{2.3f,.07f,.04f},md);}
  cube({0,4.78f,6.2f},{3.26f,.16f,.22f},md);cube({0,2.35f,6.24f},{.10f,4.6f,.08f},md);halo({0,2.8f,6.0f},2.6f,0xe6f6ff,.35f);cube({0,.012f,5.0f},{2.4f,.02f,1.5f},M(zo[k],MAT,.4f,99));
 }
@@ -110,6 +111,7 @@ void calle(F f,F abre){
  for(F x:{-5.0f,-2.95f,2.95f,5.0f}){cube({x,.22f,.62f},{.98f,.44f,.98f},pi2);rod({x,.44f,.62f},{x,5.1f,.62f},.38f,pi1,.33f,26);for(int k=0;k<9;k++){F t=-1.5f+k*.375f;rod({x+.385f*sinf(t),.5f,.62f+.385f*cosf(t)},{x+.335f*sinf(t),5.05f,.62f+.335f*cosf(t)},.016f,M(0xd2bd94,MAT,0),-1,5);}cube({x,5.22f,.62f},{.98f,.26f,.98f},pi2);}
  cube({0,5.72f,.55f},{11.6f,.74f,1.20f},pi1);cube({0,6.14f,.60f},{12.0f,.14f,1.40f},pi2);lamina({0,5.72f,1.158f},X*2.30f,Y*.32f,T_NORTE);
  {M q(0xf0e2c6,MAT,.6f);V a{-5.9f,6.21f,1.15f},b{5.9f,6.21f,1.15f},c{0,8.5f,1.15f},d=Z*-1.2f;tri({a,Z},{b,Z},{c,Z},q);V n1=norm(V{-2.29f,5.9f,0}),n2=norm(V{2.29f,5.9f,0});M r(0xc9b48a,MAT,.6f);tri({a,n1},{c,n1},{c+d,n1},r);tri({a,n1},{c+d,n1},{a+d,n1},r);tri({c,n2},{b,n2},{b+d,n2},r);tri({c,n2},{b+d,n2},{c+d,n2},r);rod(a,c,.10f,pi2,-1,8);rod(c,b,.10f,pi2,-1,8);}
+ adornaCalle(f);
  // Edificios vecinos y arbolado.
  const int ce[4]={0xd88a6a,0x8fb0c8,0xe3c06a,0xa7c08a};for(int s:{-1,1})for(int j=0;j<2;j++){F x=s*(8.7f+5.6f*j),h=8.4f+2.2f*((j+(s>0))%2);cube({x,h*.5f,-1.2f},{5.4f,h,2.2f},M(ce[(j*2+(s>0))%4],MAT,.7f));cube({x,h+.1f,-1.1f},{5.7f,.26f,2.5f},pi1);for(int a=0;a<2;a++)for(int b=0;b<3;b++){V o{x+(a-.5f)*2.4f,2.0f+2.5f*b,-.07f};cube(o,{1.18f,1.56f,.04f},pi1);cube(o+Z*.03f,{.94f,1.32f,.04f},M(0x6f9fc0,MAT,.5f));}}
  for(F x:{-6.6f,6.6f}){rod({x,0,3.4f},{x,2.6f,3.4f},.15f,M(0x7a5236,MAT,.6f),.11f,12);const F q[5][4]={{0,3.4f,0,.95f},{-.6f,3.0f,.1f,.7f},{.62f,3.1f,-.1f,.72f},{.1f,4.1f,.1f,.7f},{.2f,3.2f,.5f,.6f}};for(auto &o:q)orb({x+o[0],o[1],3.4f+o[2]},o[3],M(0x6fae5a,MAT,.6f),18);}
@@ -125,7 +127,7 @@ void comisaria(F f,F noche,F hora,bool frente=true){
  // Ventana con persiana y archivador.
  {V o{2.75f,3.6f,-3.17f};cube(o,{2.1f,2.0f,.04f},M(noche>.5f?0x20305e:0xdcefff,GLOW,0,99));if(noche>.5f){orb(o+V{.45f,.45f,.0f},.16f,M(0xfff4cf,GLOW,0,99),14);for(int k=0;k<5;k++)orb(o+V{-.8f+.37f*k,-.2f+.8f*azar(k,61),.02f},.018f,M(0xffffff,GLOW,0,99),6);}for(int k=0;k<9;k++)cube(o+V{0,1.0f-.10f*k*(noche>.5f?.55f:1.6f),.06f},{2.06f,.05f,.05f},M(0xf0ece2,MAT,.5f));for(int s:{-1,1})cube(o+V{s*1.08f,0,.04f},{.13f,2.2f,.12f},os);for(int s:{-1,1})cube(o+V{0,s*1.06f,.045f},{2.3f,.13f,.13f},os);}
  {V o{4.1f,0,-2.65f};cube(o+Y*1.15f,{1.1f,2.3f,.8f},M(0x7f8aa0,MAT,.8f));for(int k=0;k<3;k++){cube(o+V{0,.45f+.70f*k,.415f},{.94f,.60f,.03f},M(0x98a4ba,MAT,.7f));cube(o+V{0,.50f+.70f*k,.445f},{.30f,.06f,.03f},oro);}}
- fluorescente({0,6.85f,.2f},0,3.0f);if(!frente)return;
+ fluorescente({0,6.85f,.2f},0,3.0f);if(cam.d.z>0)adornaFrente();else adornaComisaria(f,noche);(void)frente;
 }
 void mesa(V p,F w,F d,F h,int c=0x8a5a38){cube(p+Y*(h-.06f),{w,.12f,d},M(c,MAT,.8f));for(int s:{-1,1})for(int t:{-1,1})cube(p+V{s*(w*.5f-.14f),(h-.12f)*.5f,t*(d*.5f-.14f)},{.14f,h-.125f,.14f},M(mezcla(c,0x000000,.25f),MAT,.7f));}
 void rosquilla(V p,V n,F r=.15f){EnMano _;V u=norm(cross(n,fabsf(n.y)<.9f?Y:X)),v=cross(n,u);ring(p,u*r,v*r,r*.50f,M(0xd99a55,MAT,.6f,99),26);ring(p+n*(r*.14f),u*r,v*r,r*.46f,M(0xf391b8,MAT,.4f,99),26);for(int k=0;k<9;k++){F t=k*.698f;orb(p+(u*cosf(t)+v*sinf(t))*(r*(1+.18f*(k%3-1)))+n*(r*.56f),r*.085f,M(k%3==0?0xffffff:k%3==1?0xffd24a:0x5ac8e8,GLOW,0,99),6);}}
@@ -137,6 +139,7 @@ void salon(F f){
  {V o{.35f,4.6f,-2.87f};cube(o,{1.9f,1.9f,.05f},M(0x1f2c5a,GLOW,0,99));orb(o+V{.40f,.40f,.03f},.20f,M(0xfff4cf,GLOW,0,99),16);for(int k=0;k<6;k++)orb(o+V{-.75f+.28f*k,-.3f+1.0f*azar(k,65),.03f},.020f,M(0xffffff,GLOW,0,99),6);for(int s:{-1,1}){cube(o+V{s*1.0f,0,.03f},{.12f,2.1f,.12f},M(0xf0e6d4,MAT,.6f));cube(o+V{0,s*1.0f,.035f},{2.1f,.12f,.13f},M(0xf0e6d4,MAT,.6f));}cube(o+Z*.03f,{.07f,1.86f,.08f},M(0xf0e6d4,MAT,.5f));cube(o+Z*.035f,{1.86f,.07f,.045f},M(0xf0e6d4,MAT,.5f));}
  // Lámpara de pie.
  {V o{-3.0f,0,-1.9f};rod(o,o+Y*.07f,.40f,M(0x6a3a22,MAT,.6f),.34f,22);rod(o,o+Y*3.6f,.045f,M(0xc9962f,MAT,.6f),-1,8);rod(o+Y*3.4f,o+Y*4.15f,.62f,M(0xffdf9a,GLOW,0,99),.38f,24);halo(o+V{0,3.7f,.3f},1.6f,0xffd890,.5f);E.focos.push_back({o+V{0,3.6f,.8f},{.55f,.38f,.18f},4.5f});}
+ adornaSalon(f);
  // Sofá girado hacia la tele.
  {V o{-1.55f,0,-.55f};const F y=.55f;auto L=[&](V v){return o+rot(v,y);};M t(0x3f8f86,MAT,.8f),c(0x55a89e,MAT,.7f);cube(L({0,.46f,0}),{2.9f,.56f,1.3f},t,y);cube(L({0,1.30f,-.62f}),{2.9f,1.62f,.34f},t,y);for(int s:{-1,1}){cube(L({s*1.52f,.80f,.02f}),{.34f,1.24f,1.40f},t,y);cube(L({s*.68f,.80f,.06f}),{1.30f,.20f,1.14f},c,y);}}
 }
@@ -150,7 +153,7 @@ void cocina(F f){
  // Baldas con botes y una montaña de limones exprimidos.
  for(int s:{-1,1}){V o{s*2.75f,4.75f,-2.30f};cube(o,{2.2f,.10f,.5f},M(0x8a5a38,MAT,.7f));for(int k=0;k<4;k++){V q=o+V{-.75f+.5f*k,.05f,.02f};rod(q,q+Y*(.45f+.12f*(k%2)),.17f,M(const_cast<int*>(colDia)[(k+(s>0)*2)%5],MAT,.7f),-1,16);rod(q+Y*(.45f+.12f*(k%2)),q+Y*(.55f+.12f*(k%2)),.18f,M(0xf4ead8,MAT,.6f),-1,16);}}
  for(int k=0;k<11;k++){V p{1.15f+.33f*(k%5)+.15f*(k/5),1.80f+.26f*(k/5),-1.75f+.14f*sinf(k*2.f)};limon(p,.17f,V{sinf(k*2.3f),.35f*cosf(k*1.7f),cosf(k*2.3f)*.7f});}for(int k=0;k<7;k++){V p{-2.9f+.38f*k,1.78f,-1.62f+.12f*sinf(k*3.f)};limon(p,.17f,V{.6f*sinf(k*1.9f),.55f,-.9f},true);}
- rod(lampC+Y*.30f,{lampC.x,6.9f,lampC.z},.02f,M(0x3a2c30,MAT,0,99),-1,6);colgante(lampC,6.9f,0x2f8f7f,1.15f);
+ adornaCocina(f);rod(lampC+Y*.30f,{lampC.x,6.9f,lampC.z},.02f,M(0x3a2c30,MAT,0,99),-1,6);colgante(lampC,6.9f,0x2f8f7f,1.15f);
 }
 // ---- Psicólogos nuevos: ella, melena rizada y mono amarillo; él, alto, tupé pelirrojo, bigote y jersey de cuello vuelto.
 void psicologo(Actor &a,int j){
@@ -172,7 +175,7 @@ void huerto(F f){
  {V o{3.0f,8.6f,-16};halo(o,4.2f,0xfff2a0,.55f);limon(o,1.75f,norm(o-cam.eye),true);for(int k=0;k<12;k++){F t=k*pi/6+f*.012f;V u=cam.r*sinf(t)+cam.u*cosf(t);rod(o+u*2.15f,o+u*(2.60f+.18f*(k%2)),.10f,M(0xffd92e,GLOW,0,99),.05f,8);}}
  limonero({-2.75f,0,-2.9f},1.18f,31);limonero({3.0f,0,-3.4f},1.22f,35);limonero({.35f,0,-6.2f},1.25f,39);limonero({-6.0f,0,-6.8f},1.3f,43);limonero({6.2f,0,-7.2f},1.3f,47);
  for(int k=-9;k<=9;k++){cube({k*.62f,.52f,-1.95f},{.26f,1.04f,.07f},M(0xfdf8ee,MAT,.6f));V c{k*.62f,1.04f,-1.95f};ball(c,{.13f,.12f,.036f},M(0xfdf8ee,MAT,.5f),0,0,0,10);}for(F y:{.34f,.78f})cube({0,y,-2.01f},{11.6f,.12f,.05f},M(0xeee4d0,MAT,.6f));
- for(int k=0;k<6;k++)limon({-2.6f+1.05f*k+.3f*sinf(k*3.f),.16f,.75f+.5f*sinf(k*2.1f)-.9f*(k==2||k==3)},.16f,V{sinf(k*1.7f),.1f,cosf(k*1.7f)});
+ adornaHuerto(f);for(int k=0;k<6;k++)limon({-2.6f+1.05f*k+.3f*sinf(k*3.f),.16f,.75f+.5f*sinf(k*2.1f)-.9f*(k==2||k==3)},.16f,V{sinf(k*1.7f),.1f,cosf(k*1.7f)});
  for(int k=0;k<26;k++){V o{-4.2f+8.4f*azar(k,71),0,-1.4f+4.2f*azar(k,72)};for(int s:{-1,0,1})rod(o,o+V{.07f*s,.16f,0},.018f,M(0x6fae4e,MAT,0,99),.004f,5);}
 }
 // Laboratorio de psicología: pared lila, pantalla de proyección, ventanal, ordenador y un cerebro de plástico.
@@ -182,13 +185,14 @@ void laboratorio(F f,int diapo){
  cube({0,6.12f,-2.62f},{3.9f,.20f,.22f},M(0xe9e6ef,MAT,.7f));cube({0,4.78f,-2.70f},{3.66f,2.62f,.03f},M(0x2c2430,MAT,.4f,99));lamina({0,4.78f,-2.675f},X*1.75f,Y*1.225f,diapo);cube({0,3.42f,-2.64f},{3.8f,.10f,.10f},M(0x4a4456,MAT,.6f));halo({0,4.78f,-2.3f},2.4f,0xffffff,.12f);
  // Estantería con cajas de test a la izquierda y planta a la derecha.
  for(int s:{-1,1}){V o{s*3.05f,0,-2.40f};cube(o+Y*2.2f,{1.7f,4.4f,.60f},M(0xf4ead8,MAT,.6f));for(int k=0;k<4;k++){cube(o+V{0,.60f+1.02f*k,.305f},{1.5f,.86f,.03f},M(0xb8a5d8,MAT,.4f,99));for(int j=0;j<4;j++){F h=.46f+.12f*((j+k)%3);const int c[5]={0xf0625a,0xffc832,0x3aa8a0,0x5b7fd0,0xf08a3a};cube(o+V{-.54f+.36f*j,.19f+1.02f*k+h*.5f,.34f},{.30f,h,.05f},M(c[(j*2+k+(s>0))%5],MAT,.6f));}}}
+ adornaLaboratorio(f);
  // Mesa con ordenador y cerebro.
  cube({0,1.18f,1.0f},{6.4f,.12f,1.3f},M(0xf7f2ea,MAT,.7f));cube({0,.58f,1.0f},{6.0f,1.06f,1.0f},M(0x5fb0a8,MAT,.6f));
  {V o{1.62f,1.24f,.95f};cube(o+Y*.06f,{.95f,.12f,.75f},M(0xe6dcc4,MAT,.7f),-.45f);cube(o+Y*.50f,{.86f,.74f,.66f},M(0xefe6d0,MAT,.7f),-.45f);cube(o+Y*.50f+rot(Z,-.45f)*.335f,{.68f,.54f,.02f},M(0x2f5f58,MAT,.6f,99),-.45f);}
  {V o{-1.60f,1.24f,1.0f};rod(o,o+Y*.07f,.26f,M(0x3a3340,MAT,.6f),.22f,20);rod(o+Y*.07f,o+Y*.24f,.045f,M(0xb9bcc9,MAT,.6f),-1,8);for(int s:{-1,1}){ball(o+V{s*.145f,.50f,0},{.17f,.24f,.31f},M(0xf59ab0,MAT,.6f),0,0,0,18);for(int k=0;k<3;k++){vector<V> q;for(int j=0;j<=8;j++){F t=mix(-1.1f,1.1f,j/8.f);q.push_back(o+V{s*(.145f+(.10f*k-.08f)),.50f+.235f*sinf(t)*(1-.12f*k)+.02f*sinf(j*2.2f),.31f*cosf(t)*(1-.16f*fabsf(k-1.f))});}wire(q,.012f,M(0xc8607c,INK,0),6);}}}
 }
 // Pista de atletismo con grada: público de bolas de colores y banderines.
-void pista(F f,F animo){
+void pista(F f,F animo){adornaPista(f);
  E.centro={0,2.6f,0};E.radio=8;E.pulido=0;campo(0x7cbf62);E.vineta=.16f;
  cube({0,.006f,.6f},{40,.012f,5.6f},M(0xd2694a,MAT,.3f,99));for(int k=0;k<5;k++)cube({0,.016f,-1.9f+1.25f*k},{40,.008f,.07f},M(0xfdf6ea,MAT,0,99));
  for(int r=0;r<4;r++){cube({0,.55f+.80f*r,-4.6f-1.15f*r},{17,1.1f+1.6f*r,1.15f},M(r%2?0xd8dce6:0xc4cad8,MAT,.6f,99));for(int k=0;k<15;k++){int c=(k*7+r*5)%5;const int ro[5]={0xf0625a,0xffc832,0x3aa8a0,0x5b7fd0,0xb07fd0},pe[5]={0x3a2620,0xb5622a,0xe0b04a,0x1f1a22,0xd9d4dc};V o{(k-7)*1.06f+.35f*(r%2),1.10f+1.60f*r+.10f*animo*fabsf(sinf(f*.30f+k*1.7f+r)),-4.6f-1.15f*r};ball(o+Y*.25f,{.27f,.34f,.22f},M(ro[c],MAT,.6f),0,0,0,10);orb(o+Y*.80f,.30f,M(0xfff0e4,MAT,.7f),12);ball(o+V{0,.90f,-.05f},{.31f,.26f,.30f},M(pe[(c+r)%5],MAT,.5f),0,0,0,10);if(animo>.3f&&(k+r)%2)for(int s:{-1,1})rod(o+V{s*.24f,.42f,0},o+V{s*.42f,.95f+.12f*sinf(f*.5f+k),.05f},.05f,M(0x271723,MAT,0,99),-1,6);}}
@@ -199,6 +203,7 @@ void pista(F f,F animo){
 void retratoPolicial(F f){
  E.centro={0,2.3f,0};E.radio=6;E.fondo={56,52,50};E.campo=.25f;E.nitido=5;luzInterior({.2f,3.0f,.9f},5.6f,{1.08f,1.03f,.92f});E.vineta=.32f;
  cube({0,-.05f,1},{12,.1f,9},M(0x7f6a62,MAT,.35f,99));cube({0,5.6f,-1.75f},{14,11.6f,.2f},M(0xd2a24a,MAT,.3f,99));cube({0,.30f,-1.60f},{14,.6f,.08f},M(0x7a4a2c,MAT,.6f));cube({0,2.75f,-1.60f},{4.36f,4.36f,.05f},M(0x3a3340,MAT,.5f,99));lamina({0,2.75f,-1.565f},X*2.1f,Y*2.1f,T_FICHA);
+ adornaRetrato(f);
  // Foco con paraguas blanco.
  {V o{2.05f,0,.55f};for(int k=0;k<3;k++){F t=k*2*pi/3;rod(o+Y*.75f,o+V{.42f*sinf(t),.03f,.42f*cosf(t)},.032f,M(0x3a3340,MAT,.5f),-1,7);}rod(o+Y*.70f,o+Y*3.95f,.035f,M(0x3a3340,MAT,.5f),-1,8);V n=norm(V{-1,-.30f,-.30f}),u=norm(cross(n,Y)),v=cross(u,n),c=o+Y*4.0f;torno(c-n*.30f,u,v,n,{{0,0},{.35f,.06f},{.62f,.20f},{.80f,.40f}},M(0xfffaf0,MAT,.6f,99),20);rod(c-n*.28f,c+n*.42f,.022f,M(0x3a3340,MAT,.5f),-1,6);orb(c+n*.10f,.13f,M(0xfff6d0,GLOW,0,99),14);halo(c+n*.15f,1.0f,0xfff0c0,.40f);}
 }
@@ -206,9 +211,9 @@ void retratoPolicial(F f){
 void cine(F f,int tile,F haz=1){
  pantallas();E.centro={0,2,0};E.radio=9;E.fondo={24,30,66};E.campo=0;E.pulido=0;luzInterior({0,4.2f,-1.4f},7.2f,{.62f,.68f,.92f});E.vineta=.34f;E.pielS={.42f,.42f,.62f};E.pielL={.74f,.76f,.94f};
  cube({0,-1.34f,-4},{40,.1f,30},M(0x35604a,MAT,.2f,99));cube({0,-1.18f,5.2f},{16,.26f,6.4f},M(0x3f6a50,MAT,.2f,99));cube({0,24,-24},{80,66,.1f},M(0x26357a,GLOW,0,99));for(int k=0;k<6;k++)ball({-15.f+6*k,-1,-21},{5.4f,4.4f+1.3f*(k%2),2},M(0x1b2856,GLOW,0,99),0,0,0,22);
- for(int k=0;k<46;k++)orb({-13+26*azar(k,41),5+15*azar(k,42),-23},.045f+.05f*azar(k,43)*(.6f+.4f*sinf(f*.15f+k)),M(0xfff8e0,GLOW,0,99),6);{V o{-4.4f,12.0f,-22.5f};halo(o,3.0f,0xfff2c0,.40f);orb(o,1.15f,M(0xfff4cf,GLOW,0,99),26);}
+ for(int k=0;k<90;k++)orb({-14+28*azar(k,41),6+24*azar(k,42),-23},.060f+.075f*azar(k,43)*(.6f+.4f*sinf(f*.15f+k)),M(0xfff8e0,GLOW,0,99),6);{V o{-6.8f,21.0f,-22.5f};halo(o,3.0f,0xfff2c0,.40f);orb(o,1.15f,M(0xfff4cf,GLOW,0,99),26);}
  for(int s:{-1,1}){rod({s*2.7f,-1.3f,-3.75f},{s*2.7f,2.2f,-3.75f},.13f,M(0x5a4632,MAT,.5f),-1,12);rod({s*2.7f,-1.3f,-5.0f},{s*2.7f,3.4f,-3.75f},.08f,M(0x5a4632,MAT,.5f),-1,8);}cube({0,4.35f,-3.58f},{6.24f,4.74f,.20f},M(0xf4ead8,MAT,.5f,99));cube({0,4.35f,-3.475f},{6.02f,4.52f,.03f},M(0x0e0b14,MAT,.4f,99));lamina({0,4.35f,-3.44f},X*2.96f,Y*2.22f,tile);
  for(int s:{-1,1}){rod({s*4.4f,-1.3f,-1.0f},{s*4.4f,7.7f,-1.0f},.07f,M(0x5a4632,MAT,.5f),-1,8);}{V p;for(int k=0;k<=14;k++){F t=k/14.f;V q{mix(-4.4f,4.4f,t),7.6f-.75f*4*t*(1-t),-1.0f};if(k)rod(p,q,.018f,M(0x1a1626,MAT,0,99),-1,5);if(k&&k<14){orb(q-Y*.13f,.095f,M(k%2?0xffe08a:0xffb06a,GLOW,0,99),10);halo(q-Y*.13f,.42f,0xffd080,.42f);}p=q;}}
- halo({0,4.35f,-3.1f},4.6f,0xbfe6ff,.22f);E.focos.push_back({{0,4.2f,-2.2f},{.40f,.48f,.60f},7});
+ adornaCine(f);halo({0,4.35f,-3.1f},4.6f,0xbfe6ff,.22f);E.focos.push_back({{0,4.2f,-2.2f},{.40f,.48f,.60f},7});
  if(haz>0)for(int s:{-1,1})velo({s*.1f-.12f,7.9f,7.5f},{s*.1f+.12f,7.9f,7.5f},{2.7f,4.35f+s*1.9f,-3.3f},{-2.7f,4.35f+s*1.9f,-3.3f},0xcfe8ff,.08f*haz);
 }

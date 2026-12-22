@@ -83,7 +83,7 @@ void s8(F f){
   if(j){g.frown=.6f;g.tilt=.10f*en;g.bob=.06f*en;for(int i:{0,1}){F q=i*2-1;g.aim[i]=mix(g.G({q*.50f,1.66f,.50f}),g.G({q*.92f,2.25f,.42f}),en);}g.look=-.8f*en;g.turn=-.25f*en;g.browBias=.03f*en;}
   else{g.frown=1-se;g.shock=se*.9f;g.aim[0]=mix(g.G({-.52f,1.68f,.52f}),g.G({-.30f,2.45f,.95f}),se);g.aim[1]=mix(g.G({.10f,2.62f+.03f*sinf(f*.5f),.66f}),g.G({.46f,1.66f,.52f}),se);g.turn=.10f*(1-se);g.tilt=-.08f*(1-se);}
   codos(g,-.7f);g.run();if(!j&&se>.6f){V h=g.hands[0];wire({h,h+norm(V{.25f,-.04f,1})*.17f},.036f,tinta);}}
- taza({1.42f,1.50f,1.10f});rosquilla({-1.45f,1.45f,1.15f},V{0,1,.15f},.19f);rosquilla({-1.05f,1.45f,1.30f},V{0,1,.10f},.19f);
+ taza({1.42f,1.50f,1.10f});montonPapel({.15f,1.365f,1.12f},.15f,4,.75f);telefono({.78f,1.36f,.98f},-.2f,.72f);boteLapices({-.48f,1.36f,.86f},.62f);rosquilla({-1.45f,1.45f,1.15f},V{0,1,.15f},.19f);rosquilla({-1.05f,1.45f,1.30f},V{0,1,.10f},.19f);
 }
 // 9. Su cara, de frente (562) y en primer plano (585).
 void s9(F f){
@@ -129,7 +129,7 @@ void s14(F f){
 // 15. Tinta invisible: la palabra se escribe con limón y se borra sola (923).
 void s15(F f){
  mira(f,{{863,{.20f,3.0f,2.35f},{.05f,0,.12f}},{905,{.05f,2.75f,1.85f},{.05f,0,.10f}},{945,{.0f,2.55f,1.60f},{.03f,0,.06f}}});E.centro={0,0,0};E.radio=4;luzInterior({0,1.2f,.2f},4.6f,{1.12f,1.04f,.88f});E.vineta=.34f;E.fondo={50,34,28};
- cube({0,-.10f,-6},{24,.2f,24},M(0x9a6240,TABLA,.4f,1));cube({0,.012f,0},{2.70f,.024f,1.80f},M(0xfbf6ea,MAT,.6f));{EnMano _;for(int k=0;k<3;k++)cube({0,.026f,-.55f+.55f*k},{2.4f,.002f,.008f},M(0xc9dbe8,MAT,0,99));}
+ cube({0,-.10f,-6},{24,.2f,24},M(0x9a6240,TABLA,.4f,1));cube({0,.012f,0},{2.70f,.024f,1.80f},M(0xfbf6ea,MAT,.6f));lamina({0,.027f,0},X*1.35f,Z*-.90f,T_PAPEL);adornaMesa(f);
  // HOLA en trazos: cada letra es una lista de puntos en el papel.
  const vector<vector<V>> le{{{-.98f,0,-.36f},{-.98f,0,.36f}},{{-.98f,0,0},{-.60f,0,0}},{{-.60f,0,-.36f},{-.60f,0,.36f}},{},{{.10f,0,-.36f},{.10f,0,.36f},{.42f,0,.36f}},{{.58f,0,.36f},{.78f,0,-.36f},{.98f,0,.36f}},{{.66f,0,.10f},{.90f,0,.10f}}};
  vector<vector<V>> t=le;for(int k=0;k<=24;k++){F a=-k*2*pi/24;t[3].push_back({-.21f+.21f*sinf(a),0,-.37f*cosf(a)});}
