@@ -247,5 +247,10 @@ void s24(F f){
 void sFoto(F f){
  bool gu=f>5000.5f;mira(f,{{5000,{-.42f,3.55f,1.35f},{.02f,3.02f,3.05f},330,-.03f}});banco(100,0,false);Actor a;ladron(a,1);a.base={0,0,3.05f};a.yaw=pi+.12f;plantar(a,.19f);a.nod=-.10f;a.grin=1;a.wink=gu;a.viveza=0;a.tilt=gu?.10f:.03f;a.aim[1]=a.G({.72f,2.55f,.50f});a.aim[0]=a.G({-.7f,1.8f,.3f});codos(a);a.run();limon(a.hands[1]+V{0,.10f,-.10f},.18f,V{.1f,.4f,1},true);
 }
+// Miniatura (cuadro 5010): la pose de «Y sonrió a las cámaras» sobre un fondo liso.
+void sMini(F f){
+ mira(f,{{5010,{-.13f,3.62f,1.62f},{.0f,3.49f,0},330,-.03f}});frame=8;E.centro={0,2.6f,0};E.radio=5;E.campo=0;E.pulido=0;E.fondo={255,205,38};luzInterior({0,3,1},9,{1.10f,1.06f,.98f});E.vineta=0;E.alcance=0;
+ Actor a;ladron(a,1);a.base={0,0,0};a.yaw=.10f;plantar(a,.19f);a.nod=-.10f;a.tilt=.11f;a.grin=1;a.joy=1;a.viveza=0;for(int i:{0,1})a.aim[i]=a.G({(i*2-1)*.60f,1.30f,.30f});codos(a,-.6f,.1f);a.run();
+}
 const int CUADROS=1492;
-const vector<Plano> planos{{0,99,s1},{99,146,s2},{146,238,s3},{238,286,s4},{286,364,s5},{364,401,s6},{401,462,s7},{462,528,s8},{528,602,s9},{602,646,s10},{646,708,s11},{708,795,s12},{795,832,s13},{832,863,s14},{863,943,s15},{943,1030,s16},{1030,1067,s17},{1067,1112,s18},{1112,1145,s19},{1145,1199,s20},{1199,1278,s21},{1278,1363,s22},{1363,1410,s23},{1410,1492,s24},{5000,5002,sFoto}};
+const vector<Plano> planos{{0,99,s1},{99,146,s2},{146,238,s3},{238,286,s4},{286,364,s5},{364,401,s6},{401,462,s7},{462,528,s8},{528,602,s9},{602,646,s10},{646,708,s11},{708,795,s12},{795,832,s13},{832,863,s14},{863,943,s15},{943,1030,s16},{1030,1067,s17},{1067,1112,s18},{1112,1145,s19},{1145,1199,s20},{1199,1278,s21},{1278,1363,s22},{1363,1410,s23},{1410,1492,s24},{5000,5002,sFoto},{5010,5011,sMini}};
