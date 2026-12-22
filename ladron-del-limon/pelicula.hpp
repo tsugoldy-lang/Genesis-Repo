@@ -108,7 +108,7 @@ void s11(F f){
 }
 // 12. Le enseñan el vídeo (739) y no se lo cree (781).
 void s12(F f){
- mira(f,{{708,{.35f,3.2f,5.6f},{.20f,2.65f,-.4f}},{745,{.10f,3.1f,4.7f},{.12f,2.75f,-.4f}},{768,{-.55f,3.05f,4.0f},{.12f,2.85f,-.3f}},{796,{-.70f,3.05f,3.6f},{.08f,2.88f,-.3f}}});comisaria(f,1,12.4f);
+ mira(f,{{708,{.35f,3.2f,5.05f},{.20f,2.65f,-.4f}},{745,{.10f,3.1f,4.7f},{.12f,2.75f,-.4f}},{768,{-.55f,3.05f,4.0f},{.12f,2.85f,-.3f}},{796,{-.70f,3.05f,3.6f},{.08f,2.88f,-.3f}}});comisaria(f,1,12.4f);
  carrito({1.95f,0,-.55f},-.66f,1.50f,2.1f);tele({1.95f,2.44f,-.55f},-.66f,1.0f,T_REC,1.1f);E.focos.push_back({{1.0f,2.6f,.7f},{.12f,.20f,.28f},3.6f});
  {Actor g;agente(g,0);g.base={.22f,0,-1.75f};g.yaw=.15f;plantar(g,.20f);F se=S(722,730,f);g.aim[1]=mix(reposo(g,1),V{.60f,3.02f,-.95f},se);g.aim[0]=reposo(g,0);g.look=mix(-.6f,.8f,se)*(1-S(748,754,f))-.7f*S(748,754,f);g.turn=.18f*se*(1-S(748,754,f))-.20f*S(748,754,f);g.smirk=1;g.browBias=.02f;g.blink=parpadeo(f,{719,757,784});codos(g,-.5f);g.run();if(se>.7f){V h=g.hands[1];wire({h,h+norm(V{1,-.10f,.35f})*.18f},.036f,tinta);}}
  Actor a;ladron(a,.85f);a.base={-.72f,0,-.10f};a.yaw=.50f;plantar(a,.17f);F su=S(740,745,f),no=S(764,768,f);a.look=.8f*(1-.4f*no);a.shock=su;a.onda=no;a.adelante=.16f*S(744,756,f);a.turn=.18f+.24f*sinf((f-766)*.62f)*no*(1-S(786,792,f));a.smirk=1-su;a.nod=.04f;a.bob=.05f*max(0.f,golpe(f,742,4));a.blink=parpadeo(f,{733,754,761,777});for(int i:{0,1})a.aim[i]=a.G({(i*2-1)*.17f,1.72f+.32f*S(746,756,f),.70f});codos(a,-.6f,.1f);a.run();esposas(a.hands[0],a.hands[1],1);gotea(a,f,.9f);
