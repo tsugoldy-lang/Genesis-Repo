@@ -33,17 +33,18 @@ void s2(F f){
 }
 // 3. 1995, a plena luz del día. «entra» en 200.
 void s3(F f){
- mira(f,{{146,{-1.0f,3.9f,8.6f},{-.4f,6.2f,0}},{174,{-1.1f,3.4f,9.0f},{-.5f,5.4f,0}},{200,{-.1f,3.0f,8.6f},{-.10f,3.1f,0}},{240,{.05f,3.1f,6.6f},{0,3.0f,-1}}});
+ mira(f,{{146,{-1.0f,3.9f,8.6f},{-.4f,6.2f,0}},{174,{-1.1f,3.4f,9.0f},{-.5f,5.4f,0}},{200,{-.1f,3.0f,8.4f},{-.05f,3.1f,0}},{222,{.25f,3.0f,6.0f},{.18f,2.85f,-1}},{240,{.30f,3.0f,4.9f},{.24f,2.75f,-1}}});
  calle(f,S(197,208,f));
  const int an[4]={1,9,9,5};const F t0[4]={146,149,157,165};for(int k=0;k<4;k++){F e=S(t0[k],t0[k]+5,f)+.18f*golpe(f,t0[k]+5,4)*(f>t0[k]+5);if(e<.02f)continue;V p{(k-1.5f)*.62f,6.98f,1.24f};cube(p-Z*.02f,{.56f*e,.86f*e,.07f},M(0x2f6b5a,MAT,.7f));cifraPlana(an[k],p+Z*.022f,X,Y,.62f*e,M(0xffe08a,GLOW,0,99));}
+ {Actor k;cajero(k,0);k.base={1.12f,0,-4.98f};k.yaw=-.10f;plantar(k,.18f);F mi=S(214,219,f);k.shock=S(219,223,f);k.smirk=1-k.shock;k.look=mix(.5f,-.55f,mi);k.turn=mix(.25f,-.10f,mi);k.bob=.05f*max(0.f,golpe(f,221,4));k.blink=parpadeo(f,{205,213,234});for(int i:{0,1}){F q=i*2-1;k.aim[i]=mix(k.G({q*.40f,1.74f,.50f}),k.G({q*.80f,2.35f,.36f}),k.shock);}codos(k,-.6f);k.run();}
  {Actor c;vecino(c,3);c.base={2.35f,0,3.0f};c.yaw=-.75f;plantar(c,.18f);F mi=S(188,198,f);c.shock=mi;c.smirk=1-mi;c.look=-.8f;c.turn=-.30f+.35f*S(205,232,f);c.blink=parpadeo(f,{176,224});V p=c.G({0,2.05f,.62f});for(int i:{0,1})c.aim[i]=p+rot(V{(i*2-1)*.42f,-.05f,0},c.yaw);codos(c,-.8f);c.run();EnMano _;V n=rot(V{0,sinf(.35f),cosf(.35f)},c.yaw),u=rot(X,c.yaw),v=cross(n,u);cube(p,{.92f,.62f,.03f},M(0xefe8d8,MAT,.6f,99),c.yaw,-.35f);for(int q=0;q<5;q++){V o=p+n*.018f+v*(.20f-.095f*q);F w=q?.36f:.30f;rod(o-u*w,o+u*(q%2?w:w-.10f),q?.013f:.028f,M(0x6a6270,GLOW,0,99),-1,5);}}
- Actor a;ladron(a,.8f);auto r=ruta({{140,-5.3f,2.7f,pi/2},{194,-.75f,2.5f,pi/2},{204,-.12f,1.95f,2.5f},{212,0,1.25f,pi},{240,0,-1.45f,pi}});caminar(a,f,140,240,6,r);
+ Actor a;ladron(a,.8f);auto r=ruta({{140,-5.3f,2.7f,pi/2},{194,-.75f,2.5f,pi/2},{204,-.12f,1.95f,2.5f},{212,-.10f,1.25f,pi},{240,-.42f,-1.45f,pi}});caminar(a,f,140,240,6,r);
  a.turn=-.55f*(1-S(196,206,f));a.smirk=1;a.eyelid=.3f;a.look=-.2f;a.blink=parpadeo(f,{160,186});a.browBias=.02f;
  F u=frac((f-146)/22.f);bool ti=f<198;if(ti){V m=a.G({.42f,1.85f,.55f});a.aim[1]=m;}a.run();if(ti){V m=a.hands[1];limon(m+Y*(.16f+2.6f*u*(1-u)),.16f,V{sinf(f*.4f),cosf(f*.4f),.2f});}
 }
 // 4. «sin máscara» (244) «y sin prisa» (267): se estira la cara y bosteza.
 void s4(F f){
- mira(f,{{238,{.30f,3.0f,.95f},{.05f,2.80f,4.6f}},{262,{.22f,3.05f,1.25f},{.0f,2.95f,4.2f}},{287,{.12f,3.10f,1.75f},{-.02f,3.02f,4.2f}}});banco(f,0,false);
+ mira(f,{{238,{.30f,3.0f,.95f},{.05f,2.80f,4.6f}},{262,{.22f,3.05f,1.25f},{.0f,2.95f,4.2f}},{287,{.12f,3.10f,1.75f},{-.02f,3.02f,4.2f}}});puertaBanco=1-S(244,256,f);banco(f,0,false);puertaBanco=0;
  {Actor c;vecino(c,5);c.base={1.75f,0,4.9f};c.yaw=pi+.45f;plantar(c,.18f);c.shock=S(244,250,f);c.look=.7f;c.frown=.5f;c.turn=.15f;c.blink=parpadeo(f,{262});c.run();}
  Actor a;ladron(a,1);auto r=ruta({{230,0,5.35f,pi},{256,0,4.0f,pi}});caminar(a,f,226,256,6,r,.9f);
  F es=S(241,246,f)*(1-S(257,262,f)),bo=S(263,268,f)*(1-S(280,285,f));a.turn=.02f;a.smirk=1-max(es,bo);a.grin=es;a.sleep=bo;a.shock=0;a.risa=bo*.95f;a.nod=-.10f*bo;a.tilt=.10f*sinf(f*.55f)*es;a.look=.4f*sinf(f*.2f)*(1-bo);a.eyelid=.30f*(1-es);a.blink=parpadeo(f,{258});
@@ -51,12 +52,20 @@ void s4(F f){
 }
 // 5. El cajero duda: billetes (320) o servilleta (341).
 void s5(F f){
- mira(f,{{286,{.42f,3.05f,4.7f},{.12f,2.72f,-1}},{318,{.34f,3.05f,3.9f},{.20f,2.78f,-1}},{365,{.28f,3.05f,3.2f},{.26f,2.80f,-1}}});banco(f,0);
- F di=S(311,317,f),se=S(334,340,f);Actor c;cajero(c,0);c.base={.32f,0,-1.02f};c.yaw=-.05f;plantar(c,.18f);
- c.look=mix(mix(-.6f,.9f,S(300,308,f)),-.9f,S(326,332,f));c.turn=mix(mix(-.1f,.20f,S(308,314,f)),-.22f,S(330,336,f));c.tilt=mix(-.08f*di,.10f,se);c.nod=.05f;c.shock=.0f;c.onda=1-S(338,342,f);c.frown=S(338,342,f);c.browBias=.035f*sinf(f*.12f);c.blink=parpadeo(f,{298,327,352});
- V B=c.G({.66f,2.22f+.10f*golpe(f,317,5)+.04f*sinf(f*.35f),.62f}),N=c.G({-.62f,2.62f+.10f*golpe(f,340,5)+.04f*sinf(f*.35f+2),.62f});c.aim[1]=mix(c.G({.50f,1.72f,.42f}),B,di);c.aim[0]=mix(c.G({-.50f,1.72f,.42f}),N,se);codos(c,-.7f);c.run();
- if(di>.05f)billetes(c.hands[1],-.05f,1.15f*di,5);if(se>.05f)servilleta(c.hands[0]+Z*.05f,0,f,1.15f*se);gota(c,-.30f,.28f-.14f*S(290,320,f),S(288,294,f)*(1-S(322,328,f))*.8f);
- Actor a;ladron(a,1);a.base={-1.08f,0,1.42f};a.yaw=pi-.62f;plantar(a,.18f);a.grin=1;a.look=.3f;a.turn=-.55f;a.nod=.02f;a.blink=parpadeo(f,{310,348});a.aim[1]=a.G({.40f,1.72f,.55f});a.aim[0]=a.G({-.60f,1.5f,.25f});a.run();gotea(a,f);
+ mira(f,{{286,{.42f,3.05f,4.5f},{.14f,2.62f,-1}},{306,{.34f,3.05f,3.7f},{.18f,2.60f,-1}},{341,{.30f,3.05f,3.1f},{.22f,2.66f,-1}},{365,{.28f,3.05f,2.75f},{.24f,2.70f,-1}}});banco(f,0);
+ // Tiempos: duda, coge un fajo del mostrador (306), lo enseña en «dinero» (320); tira de una servilleta (334) y sopesa ambas cosas.
+ F du=S(293,298,f)*(1-S(301,305,f)),ab=S(302,307,f),su=S(309,318,f),op=S(314,322,f),bs=S(325,331,f),ti=S(333,340,f),pe=S(342,347,f),w=sinf((f-345)*.36f)*pe;
+ const V F0{1.02f,1.565f,-.20f},N0{-.46f,1.56f,-.22f};
+ Actor c;cajero(c,0);c.base={.32f,0,-1.05f};c.yaw=-.04f;plantar(c,.18f);
+ F mR=ab*(1-S(323,327,f)),mL=bs*(1-pe);c.look=mix(-.75f,0.f,max(mR,mL))+.95f*mR-.95f*mL+.0f;c.look=mix(c.look,w*.95f,pe);c.turn=mix(-.12f*(1-max(mR,mL))+.24f*mR-.24f*mL,.16f*w,pe);c.nod=.16f*ab*(1-su)+.14f*bs*(1-ti)+.02f;c.tilt=mix(.10f*du,-.13f*w,pe);c.onda=1-S(316,319,f)*(1-S(323,326,f));c.smirk=S(316,319,f)*(1-S(323,326,f));if(pe>.4f){c.onda=0;c.smirk=0;c.frown=.75f;}c.browBias=.03f*du+.035f*w;c.bob=.035f*du;c.blink=parpadeo(f,{289,307,329,352});
+ V rD=c.G({.46f,1.74f,.44f}),rI=c.G({-.46f,1.74f,.44f});
+ V B=mix(mix(rD,F0+V{0,.14f,.02f},ab),c.G({.74f,2.42f+.03f*sinf(f*.3f),.66f}),su)+Y*(.22f*su*(1-su)*2);V N=mix(mix(rI,N0+V{0,.60f,.03f},bs),c.G({-.72f,2.78f,.66f}),ti);
+ B=B+Y*(-.20f*w*1.f)+V{0,0,.02f};N=N+Y*(.20f*w);c.aim[1]=mix(B,c.G({.80f,2.02f,.42f}),du*(1-ab));c.aim[0]=mix(N,c.G({-.80f,2.02f,.42f}),du*(1-bs));codos(c,-.75f,.05f);c.run();
+ // Fajos sobre el mostrador: el de encima es el que levanta.
+ fajoCaja(F0+V{-.02f,0,.02f},.10f,.92f);fajoCaja(F0+V{.10f,0,.36f},-.12f,.92f);if(f<308)fajoCaja(F0+V{0,.112f,.02f},-.06f,.92f);else fajo(c.hands[1],-.05f,1.18f,op,-.10f+.10f*w);
+ servilletero(N0,1.0f);if(f>331)servilletaMano(c.hands[0],0,f,1.10f,mix(.18f,1.f,ti));
+ gota(c,-.30f,.28f-.14f*S(288,312,f),S(287,292,f)*(1-S(314,318,f))*.8f);
+ Actor a;ladron(a,1);a.base={-1.22f,0,1.30f};a.yaw=pi-.62f;plantar(a,.18f);a.grin=1;a.look=.3f;a.turn=-.55f;a.nod=.02f;a.blink=parpadeo(f,{310,348});a.aim[1]=a.G({.40f,1.72f,.55f});a.aim[0]=a.G({-.60f,1.5f,.25f});a.run();gotea(a,f);
 }
 // 6. «Luego, otro banco».
 void s6(F f){
@@ -190,12 +199,22 @@ void s20(F f){
  if(fl>.02f){halo(C+d*.3f,2.4f,0xffffff,.95f*fl);destello(C+d*.32f,.8f*fl+.1f);E.tinte=mix(V{1,1,1},V{1.6f,1.6f,1.65f},fl);}gotea(a,f);
 }
 // 21. Dos psicólogos leen su historia (1229) y miden algo incómodo (1243), en su laboratorio.
+// Crece con un pequeño rebote y se asienta.
+F brota(F f,F a,F d){F t=(f-a)/d;return t<=0?0:t>=2.2f?1:1-expf(-3.2f*t)*cosf(t*4.6f);}
 void s21(F f){
- mira(f,{{1199,{.40f,3.2f,4.1f},{0,2.95f,-1.2f}},{1236,{.20f,3.2f,3.5f},{0,3.0f,-1.2f}},{1250,{-.10f,4.40f,3.2f},{0,3.80f,-2.2f}},{1280,{-.12f,4.50f,2.8f},{0,3.92f,-2.2f}}});F ca=S(1243,1249,f);laboratorio(f,f<1246?T_PIZ:T_PIZ2);
- V D{-.95f,2.02f+.02f*sinf(f*.15f),.12f};F en=S(1205,1213,f);
- {Actor a;psicologo(a,0);a.base={-.95f,0,-.62f};a.yaw=.05f;plantar(a,.18f);F so=S(1224,1229,f);a.nod=.13f*(1-so);a.shock=so*(1-S(1240,1244,f));a.smirk=S(1240,1244,f);a.look=.75f*ca;a.turn=.22f*ca;a.blink=parpadeo(f,{1211,1252,1270});a.browBias=.02f;a.tilt=.04f*sinf(f*.12f);for(int i:{0,1})a.aim[i]=D+X*((i*2-1)*.44f);codos(a,-.7f);a.run();}
+ mira(f,{{1199,{.40f,3.2f,4.1f},{0,2.95f,-1.2f}},{1234,{.22f,3.2f,3.6f},{0,3.0f,-1.2f}},{1250,{-.06f,4.05f,3.3f},{.04f,3.22f,-2.2f}},{1280,{-.08f,4.10f,2.95f},{.04f,3.26f,-2.2f}}});
+ laboratorio(f,S(1236,1247,f),brota(f,1248,4.5f),brota(f,1258,5.5f));
+ F ley=S(1203,1212,f),so=S(1222,1227,f)*(1-S(1236,1240,f)),mi=S(1236,1246,f),in=S(1262,1271,f);
+ V D{-.98f,2.02f+.02f*sinf(f*.15f)-.12f*mi,.12f};
+ {Actor a;psicologo(a,0);a.base={-.98f,0,-.62f};a.yaw=.05f;plantar(a,.18f);a.nod=.14f*(1-S(1221,1229,f))-.09f*mi*(1-in)+.02f*sinf(f*.1f);a.look=mix(.18f*sinf(f*.35f)*(1-so),.85f,mi)*(1-.9f*in);a.turn=.10f*so+.34f*mi*(1-in)+.03f*in;a.tilt=.05f*sinf(f*.09f)*(1-mi)-.05f*mi+.10f*in;a.shock=.95f*so;a.browBias=.02f+.03f*in;a.frown=.55f*in;a.onda=in>.35f?S(.35f,1,in):0;a.bob=.035f*so*max(0.f,golpe(f,1226,6));a.adelante=.05f*so;a.blink=parpadeo(f,{1208,1223,1238,1264});for(int i:{0,1})a.aim[i]=D+X*((i*2-1)*.44f);codos(a,-.7f);a.run();}
  {EnMano _;V n=norm(V{0,.22f,1}),u=X,v=cross(n,u);cube(D-n*.02f,{.84f,1.08f,.03f},M(0xd8cfbc,MAT,.7f,99),0,-.217f);lamina(D+n*.004f,u*.41f,v*.53f,T_DIARIO);}
- {Actor a;psicologo(a,1);a.base={.98f,0,-.72f};a.yaw=-.30f;plantar(a,.19f);a.look=mix(-.9f,.2f,ca);a.turn=mix(-.30f*en,.05f,ca);a.tilt=-.10f*en*(1-ca);a.adelante=0;a.shock=S(1230,1234,f)*(1-S(1240,1244,f));a.smirk=ca;a.blink=parpadeo(f,{1206,1238,1262});V pt{1.55f,3.55f+.06f*sinf(f*.4f),-1.35f};a.aim[1]=mix(a.G({.46f,1.75f,.50f}),pt,ca);a.aim[0]=a.G({-.46f,1.72f,.48f});codos(a,-.6f);a.run();if(ca>.5f){EnMano _;V h=a.hands[1];rod(h-V{0,.12f,0},h+V{-.26f,.72f,-.35f},.022f,M(0x3a3340,MAT,.5f,99),.012f,8);orb(h+V{-.26f,.72f,-.35f},.035f,M(0xf0625a,GLOW,0,99),8);}}
+ {Actor a;psicologo(a,1);a.base={1.06f,0,-.62f};a.yaw=-.26f;plantar(a,.19f);F to=S(1257,1263,f);
+  a.look=mix(mix(-.35f,-.95f,ley),-.45f,mi)*(1-.8f*in);a.turn=mix(-.30f*ley,-.30f*(1-in)+.10f*in,mi);a.nod=.07f*ley*(1-so)*(1-mi)-.08f*mi*(1-in);a.tilt=-.10f*ley*(1-mi)+.06f*in;a.shock=.9f*S(1224,1229,f)*(1-S(1238,1242,f));a.smirk=S(1244,1252,f)*(1-in);a.frown=.5f*in;a.browBias=.02f+.035f*in;a.bob=.03f*max(0.f,golpe(f,1229,6));a.blink=parpadeo(f,{1205,1226,1240,1255,1266});
+  // Brazo del lado de la pantalla: primero en la barbilla, luego levanta el puntero entre los dos.
+  V bar=a.G({-.16f,2.50f,.70f}),alz=V{.20f,2.95f+.05f*sinf(f*.22f)+.10f*to,-.12f};F ar=S(1238,1247,f);V sal=mix(bar,alz,ar)+V{-.10f,-.12f,.16f}*(4*ar*(1-ar));a.aim[0]=sal;a.aim[1]=mix(a.G({.52f,1.55f,.28f}),a.G({.46f,1.72f,.42f}),mi);a.polo[0]=rot(V{-.5f,-1,.2f},a.yaw);a.polo[1]=rot(V{1,-.5f,-.1f},a.yaw);a.run();
+  if(ar>.25f){EnMano _;V h=a.hands[0],p1{-.62f,4.36f,-2.50f},p2{.36f,4.96f,-2.50f};F to1=max(0.f,golpe(f,1251,4))*.05f;V t=mix(p1,p2,to)+Y*(.04f*sinf(f*.5f)+.25f*to*(1-to)*4);V d=norm(t-h);F l=len(t-h)*mix(.22f,1.f,S(1243,1250,f))-to1;V m=h+d*(l*.45f);
+   rod(h-d*.14f,h+d*.16f,.040f,M(0x3a3340,MAT,.6f,99),-1,10);rod(h+d*.16f,m,.022f,M(0xc3cad8,MAT,.6f,99),-1,8);rod(m,h+d*l,.015f,M(0xe9edf4,MAT,.5f,99),-1,8);orb(h+d*l,.050f,M(0xe23d3d,GLOW,0,99),10);
+   V w=norm(cross(d,cam.d));for(int k=0;k<3;k++){V c=h+d*(-.05f+.055f*k)-cam.d*.055f;wire({c-w*.055f,c,c+w*.055f},.030f,M(0x271723,GLOW,0,99),8);}}}
 }
 // 22. El peor examen (1285) y el primero del podio (1327).
 void s22(F f){
@@ -221,7 +240,7 @@ void s23(F f){
 // 24. Y lo seguimos mirando (1473): la grabación, en pantalla grande.
 void s24(F f){
  mira(f,{{1410,{.55f,3.5f,6.9f},{.05f,3.35f,-3.4f}},{1452,{.15f,3.7f,5.2f},{.02f,3.65f,-3.4f}},{1480,{.0f,4.35f,-.6f},{0,4.35f,-3.44f}},{1492,{.0f,4.35f,-1.0f},{0,4.35f,-3.44f}}});cine(f,f>1477&&f<1486?T_REC2:T_REC,1-S(1455,1468,f));
- if(f<1476)for(int r=0;r<2;r++)for(int k=0;k<4+r;k++){F x=(k-(3+r)*.5f)*1.42f,z=1.0f+1.9f*r;Actor a;publico(a,f,r*5+k+1,{0,4.3f,-3.4f},0);a.base={x,-1.25f+.25f*r,z};a.yaw=pi;a.turn=(x>0?-1:1)*.06f+.10f*sinf(f*.05f+k);a.nod=-.12f;a.tilt=.05f*sinf(f*.09f+k*2);plantar(a,.2f,0);a.bob=.05f*max(0.f,sinf(f*.5f+k*1.3f))*S(1432,1440,f);a.rostro=false;a.run();
+ if(f<1476)for(int r=0;r<2;r++)for(int k=0;k<5-r;k++){F x=(k-(4-r)*.5f)*1.46f,z=1.0f+1.9f*r;Actor a;publico(a,f,r*5+k+1,{0,4.3f,-3.4f},0);a.base={x,-1.25f+.25f*r,z};a.yaw=pi;a.turn=(x>0?-1:1)*.06f+.10f*sinf(f*.05f+k);a.nod=-.12f;a.tilt=.05f*sinf(f*.09f+k*2);plantar(a,.2f,0);a.bob=.05f*max(0.f,sinf(f*.5f+k*1.3f))*S(1432,1440,f);a.rostro=false;a.run();
   EnMano _;cube({x,.62f+.25f*r,z+.62f},{1.16f,1.75f,.24f},M(0x9c2c3c,MAT,.8f,99));cube({x,1.47f+.25f*r,z+.62f},{1.20f,.12f,.28f},M(0xc04858,MAT,.6f,99));if(k%2==r)continue;V B{x+.62f,1.55f+.25f*r+.03f*sinf(f*.3f+k),z+.15f};rod(B-Y*.25f,B+Y*.15f,.17f,M(0xe23d3d,MAT,.7f,99),.25f,16);for(int j=0;j<9;j++)orb(B+V{.17f*sinf(j*2.4f)*(j/9.f),.19f+.03f*(j%3),.17f*cosf(j*2.4f)*(j/9.f)},.07f,M(0xfff3cf,MAT,.4f,99),7);}
 }
 // Fotogramas de la cinta: se dibujan una vez (cuadros 5000 y 5001) y pasan a ser texturas. Ver foto.py.

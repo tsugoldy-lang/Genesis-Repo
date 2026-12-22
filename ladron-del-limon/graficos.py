@@ -40,7 +40,7 @@ def barras(n):
   T(d,(750,84),'EL CASO DEL LIMÓN',F('F',118),'#ffffff');im.paste(foto(1).resize((900,675)),(300,235));d=ImageDraw.Draw(im);d.rectangle((300,235,1200,910),outline='#2c2430',width=12);T(d,(750,975),'¿cómo pudo creérselo?',F('F',80),'#2c2430');return im
  T(d,(750,84),'LOS QUE PEOR LO HACEN',F('F',112),'#ffffff')
  for k in range(5):d.line((130,300+k*105,1370,300+k*105),fill='#dcd8e6',width=6)
- for x,h,c,t in ((450,90,'#f0625a','su nota'),(1050,470,'#ffc832','la que se ponen')):d.rectangle((x-190,825-h,x+190,825),fill=c,outline='#2c2430',width=12);T(d,(x,915),t,F('F',88),'#2c2430')
+ for x,t in ((450,'su nota'),(1050,'la que se ponen')):T(d,(x,915),t,F('F',88),'#2c2430') # las barras crecen en 3D
  d.line((130,825,1370,825),fill='#2c2430',width=14);return im
 def ficha():
  """Pared de medir de las fotos policiales: de 1,20 a 2,20 metros."""

@@ -67,7 +67,8 @@ ev(196,desliza(260,700,.35),-25,0,'puertas');ev(193,'campana',-28,0,'timbre')
 for f in (244,248,254):ev(f,boing(260,.22),-26,0,'cachete')
 ev(265,desliza(420,170,.55,.1),-22,0,'bostezo');ev(284,'barrido',-25)
 ambiente(0,99,-45,200,1200,.2);ambiente(238,401,-45,200,1200,.2)
-ev(316,'papel',-15,.25,'billetes');ev(338,'barrido',-20,-.25,'servilleta');ev(341,pop(520),-20,-.25)
+ev(315,'papel',-15,.25,'abre los billetes');ev(221,pop(640),-22,.1,'el cajero lo ve');ev(246,desliza(620,260,.35),-26,0,'puertas');ev(307,'objeto',-20,.25,'coge el fajo');ev(334,'papel',-18,-.25,'tira de la servilleta');ev(340,pop(520),-20,-.25,'sale')
+for f in (349,358):ev(f,boing(170,.2),-29,0,'sopesa')
 # 6
 for f in (368,374,380):ev(f,'paso',-22,-.2)
 ev(362,'barrido',-24);ev(387,estallido(),-22,.2,'manos arriba');ev(389,'objeto',-19,-.2,'saca')
@@ -100,7 +101,7 @@ ev(1111,'papel',-18,0,'foto');ev(1119,desliza(300,900,.3),-25,0,'se revela')
 for f in (1130,1139):ev(f,'paso',-22,0,'saltito')
 ev(1162,desliza(300,900,.4),-26,.1,'sube');ev(1181,'boton',-10,.1,'disparo');ev(1182,estallido(),-20,.1,'flash');ev(1184,tilin(90),-22,0,'lámpara');ev(1189,desliza(300,420,.3,.5),-26,.1)
 # 21 laboratorio
-ambiente(1199,1278,-47,110,700,.1);ev(1197,'barrido',-25);ev(1204,'papel',-18,-.2,'periódico');ev(1225,pop(620),-20,-.2,'sorpresa');ev(1246,'boton',-14,0,'diapositiva');ev(1250,'objeto',-22,.2,'puntero')
+ambiente(1199,1278,-47,110,700,.1);ev(1197,'barrido',-25);ev(1204,'papel',-18,-.2,'periódico');ev(1225,pop(620),-20,-.2,'sorpresa');ev(1236,'boton',-14,0,'proyector');ev(1238,desliza(300,620,.3),-25,0,'diapositiva');ev(1249,pop(360),-19,-.15,'barra roja');ev(1251,'objeto',-22,-.1,'puntero');ev(1258,desliza(260,980,.32),-21,.15,'barra amarilla');ev(1265,tilin(96),-21,.15)
 # 22 pista
 ambiente(1278,1363,-38,400,3000,.35);ev(1283,trombon([58,57,56,53]),-20,0,'2 sobre 10');ev(1326,estallido(),-17,0,'cañón');ev(1327,papelillos(1.3),-20,0,'confeti');ambiente(1326,1363,-31,700,4200,.8)
 # 23 foto policial

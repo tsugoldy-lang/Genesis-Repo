@@ -59,8 +59,8 @@ void adornaBanco(F f,int k,bool rejas){
 }
 void adornaEntrada(F f,int k){
  const int oro=0xe3b04c;int md=k?0x6a4468:0x8a5230;vigas(7.38f,-5.4f,5.4f,2.35f,5.6f,1.55f,k?0x7a5878:0xa56a42);
- rotuloPared({0,5.55f,6.19f},pi,2.7f,.62f,T_GRACIAS,oro);reloj({0,6.52f,6.18f},X*-1,Y,.42f,k?14.9f:14.4f,k?0x34508a:0x2f6b5a);
- for(int s:{-1,1}){maceta({s*2.25f,0,5.72f},1.15f,k?0xf0e4d0:0x35508a,k);cuadro({s*3.6f,6.15f,6.19f},pi,1.3f,.90f,s<0?0:3,oro);aplique({s*2.12f,3.9f,6.12f},.8f,1,-1);
+ rotuloPared({0,5.66f,6.19f},pi,2.7f,.62f,T_GRACIAS,oro);reloj({0,6.60f,6.18f},X*-1,Y,.42f,k?14.9f:14.4f,k?0x34508a:0x2f6b5a);
+ for(int s:{-1,1}){maceta({s*2.25f,0,5.72f},1.15f,k?0xf0e4d0:0x35508a,k);cuadro({s*3.6f,6.15f,6.19f},pi,1.3f,.90f,s<0?0:3,oro);aplique({s*2.12f,3.9f,6.19f},.8f,1,-1);
   cube({s*3.6f,2.72f,6.0f},{2.5f,.10f,.36f},M(md,MAT,.6f));for(int j:{-1,1})maceta({s*3.6f+j*.7f,2.77f,6.0f},.36f,0xd0694a,2);}
  // Mesa de impresos y banco de espera.
  cube({-4.2f,1.08f,4.4f},{1.2f,.10f,1.9f},M(md,MAT,.7f));for(int s:{-1,1})cube({-4.2f,.52f,4.4f+s*.75f},{1.0f,1.02f,.12f},M(md,MAT,.6f));montonPapel({-4.2f,1.135f,4.0f},.2f,5,.8f);boteLapices({-4.0f,1.13f,4.85f},.7f);
