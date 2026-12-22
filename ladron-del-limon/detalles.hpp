@@ -140,7 +140,7 @@ void adornaLaboratorio(F f){
  maceta({4.0f,0,-1.6f},1.3f,0xf0625a,0);maceta({-4.0f,0,-1.5f},1.2f,0x3aa8a0,1);for(int j=-3;j<=3;j++){cube({j*.86f,.60f,1.515f},{.74f,.82f,.04f},M(0x74c2ba,MAT,.6f));orb({j*.86f+.26f,.78f,1.55f},.04f,M(0xf6e3a8,MAT,.4f),8);}
 }
 void adornaPista(F f){
- {V o{-2.9f,10.6f,-10.5f};for(int s:{-1,1})rod(o+V{s*2.2f,-10,0},o+V{s*2.2f,0,0},.12f,M(0x5a6a86,MAT,.5f),-1,8);cube(o,{5.4f,1.75f,.30f},M(0x24304a,MAT,.7f));lamina(o+Z*.16f,X*2.55f,Y*.75f,T_FINAL);for(int k=0;k<9;k++)orb(o+V{-2.4f+.6f*k,.98f,.05f},.10f,M((int(f/8)+k)%2?0xffe08a:0xf0625a,GLOW,0,99),8);}
+ {V o{-2.7f,11.9f,-10.5f};for(int s:{-1,1})rod(o+V{s*2.2f,-10,0},o+V{s*2.2f,0,0},.12f,M(0x5a6a86,MAT,.5f),-1,8);cube(o,{5.4f,1.75f,.30f},M(0x24304a,MAT,.7f));lamina(o+Z*.16f,X*2.55f,Y*.75f,T_FINAL);for(int k=0;k<9;k++)orb(o+V{-2.4f+.6f*k,.98f,.05f},.10f,M((int(f/8)+k)%2?0xffe08a:0xf0625a,GLOW,0,99),8);}
  for(int s:{-1,1}){for(int k=0;k<2;k++){V p{s*(1.70f+.55f*k),0,.95f+.55f*k};cube(p+Y*.03f,{.36f,.05f,.36f},M(0xe8702a,MAT,.5f));rod(p+Y*.05f,p+Y*.60f,.14f,M(0xf08a3a,MAT,.6f),.03f,14);rod(p+Y*.25f,p+Y*.38f,.108f,M(0xfdf6ea,MAT,0,99),.080f,14);}
   V q{s*3.1f,0,-1.9f};for(int j:{-1,1}){rod(q+X*(j*.52f),q+V{j*.52f,1.15f,0},.045f,M(0xe9e6ef,MAT,.6f),-1,8);rod(q+V{j*.52f,.04f,-.3f},q+V{j*.52f,.04f,.3f},.04f,M(0x5b7fd0,MAT,.5f),-1,7);}cube(q+Y*1.10f,{1.2f,.24f,.07f},M(0xfdf6ea,MAT,.6f));for(int j:{-1,0,1})cube(q+V{j*.40f,1.10f,.042f},{.16f,.24f,.012f},M(0xf0625a,MAT,0,99));
   V b{s*2.62f,0,-1.05f};cube(b+Y*.42f,{.10f,.84f,.10f},M(0x7a4a2c,MAT,.5f));}

@@ -2,7 +2,7 @@
 #pragma once
 #include "reparto.hpp"
 V reposo(Actor &a,int i){F s=i*2-1;return a.G({s*.57f,1.42f,.14f});}
-void codos(Actor &a,F y=-.5f,F z=-.1f){a.polo[0]=rot(V{-1,y,z},a.yaw);a.polo[1]=rot(V{1,y,z},a.yaw);}
+void codos(Actor &a,F y,F z){a.polo[0]=rot(V{-1,y,z},a.yaw);a.polo[1]=rot(V{1,y,z},a.yaw);}
 // 1. Atraca, llena la saca y se exprime un limón en la cara. «zumo» en 73, «limón» en 82.
 void s1(F f){
  mira(f,{{0,{.75f,2.55f,6.6f},{.30f,2.50f,0}},{40,{.45f,2.70f,5.6f},{.10f,2.75f,0}},{70,{.05f,2.95f,4.5f},{-.22f,3.10f,.6f}},{101,{-.10f,3.05f,3.9f},{-.32f,3.25f,.9f}}});
@@ -45,7 +45,7 @@ void s3(F f){
 // 4. «sin máscara» (244) «y sin prisa» (267): se estira la cara y bosteza.
 void s4(F f){
  mira(f,{{238,{.30f,3.0f,.95f},{.05f,2.80f,4.6f}},{262,{.22f,3.05f,1.25f},{.0f,2.95f,4.2f}},{287,{.12f,3.10f,1.75f},{-.02f,3.02f,4.2f}}});puertaBanco=1-S(244,256,f);banco(f,0,false);puertaBanco=0;
- {Actor c;vecino(c,5);c.base={1.75f,0,4.9f};c.yaw=pi+.45f;plantar(c,.18f);c.shock=S(244,250,f);c.look=.7f;c.frown=.5f;c.turn=.15f;c.blink=parpadeo(f,{262});c.run();}
+ {Actor c;vecino(c,5);c.base={2.12f,0,5.0f};c.yaw=pi+.45f;plantar(c,.18f);c.shock=S(244,250,f);c.look=.7f;c.frown=.5f;c.turn=.15f;c.blink=parpadeo(f,{262});c.run();}
  Actor a;ladron(a,1);auto r=ruta({{230,0,5.35f,pi},{256,0,4.0f,pi}});caminar(a,f,226,256,6,r,.9f);
  F es=S(241,246,f)*(1-S(257,262,f)),bo=S(263,268,f)*(1-S(280,285,f));a.turn=.02f;a.smirk=1-max(es,bo);a.grin=es;a.sleep=bo;a.shock=0;a.risa=bo*.95f;a.nod=-.10f*bo;a.tilt=.10f*sinf(f*.55f)*es;a.look=.4f*sinf(f*.2f)*(1-bo);a.eyelid=.30f*(1-es);a.blink=parpadeo(f,{258});
  if(f>238){F t=.05f*sinf(f*.7f);for(int i:{0,1}){F s=i*2-1;V me=a.G({s*(.60f+t),2.95f,.40f});a.aim[i]=mix(reposo(a,i),me,es);}V ta=a.G({.20f,2.72f+.05f*sinf(f*.6f),.74f});a.aim[1]=mix(a.aim[1],ta,bo);V es2=a.G({-.95f,3.35f,.0f});a.aim[0]=mix(a.aim[0],es2,bo);codos(a,-.4f);}a.run();gotea(a,f);
